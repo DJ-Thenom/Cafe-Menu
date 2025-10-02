@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAHA Coffee Shop</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header>
+        <img src="{% static 'Starbucks_Corporation_Logo_2011.svg.png' %}" alt="">
+        <h2>Starbucks</h2>
+    </header>
+    <main>
+        <div class="Category">
+            <a href="#fastfood-products" class="category-link">Fast Food</a>
+            <a href="#cakes-products" class="category-link">Cakes</a>
+            <a href="#cold_drinks-products" class="category-link">Cold Drinks</a>
+            <a href="#hot_drinks-products" class="category-link">Hot Drinks</a>
+            <a href="#icecream-products" class="category-link">Ice Cream</a>
+            <a href="#dessert-products" class="category-link">Dessert</a>
+        </div>
+        
+        <div class="products" id="fastfood-products">
+            <h1 style="color: goldenrod;">Fast Foods</h1>
+            {% for i in FAST_FOODS %}
+                <p>{{ i }}</p>
+                <div class="Tags">
+                    {% for tag in i.tags.all %}
+                        <div style="display: flex; flex-direction: row; align-items: center; gap: 2px; height: 20px;">
+                            <p>#</p>
+                            <h6>{{ tag.Name }}</h6>
+                        </div>
+                    {% endfor %}
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+        
+        <div class="products" id="cakes-products">
+            <h1 style="color: burlywood;">Cakes</h1>
+            {% for i in CAKES %}
+                <p>{{ i }}</p>
+                <div class="Tags">
+                    {% for tag in i.tags.all %}
+                        <div style="display: flex; flex-direction: row; align-items: center; gap: 2px; height: 20px;">
+                            <p>#</p>
+                            <h6>{{ tag.Name }}</h6>
+                        </div>
+                    {% endfor %}
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+        
+        <div class="products" id="cold_drinks-products">
+            <h1 style="color: darkblue;">Cold Drinks</h1>
+            {%for i in COLD_DRINKS%}
+            <p>{{i}}</p>
+            <h6>{{i.tag1}}</h6>
+
+            <div class="Tags">
+                {% for tag in i.tags.all %}
+                    <div style="display: flex; flex-direction: row; align-items: center; gap: 2px; height: 20px;">
+                        <p>#</p>
+                        <h6>{{ tag.Name }}</h6>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <hr>
+            {%endfor%}
+        </div>
+
+        <div class="products" id="hot_drinks-products">
+            <h1 style="color: chocolate;">Hot Drinks</h1>
+            {%for i in HOT_DRINKS%}
+            <p>{{i}}</p>
+
+            <div class="Tags">
+                {% for tag in i.tags.all %}
+                    <div style="display: flex; flex-direction: row; align-items: center; gap: 2px; height: 20px;">
+                        <p>#</p>
+                        <h6>{{ tag.Name }}</h6>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+            {%endfor%}
+        </div>
+
+        <div class="products" id="icecream-products">
+            <h1 style="color: rgb(240, 202, 126);">Icecream</h1>
+            {%for i in ICE_CREAM%}
+            <p>{{i}}</p>
+
+            <div class="Tags">
+                {% for tag in i.tags.all %}
+                    <div style="display: flex; flex-direction: row; align-items: center; gap: 2px; height: 20px;">
+                        <p>#</p>
+                        <h6>{{ tag.Name }}</h6>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+            {%endfor%}
+        </div>
+
+        <div class="products" id="dessert-products">
+            <h1 style="color: darkkhaki;">Dessert</h1>
+            {%for i in DESSERT%}
+            <p>{{i}}</p>
+
+            <div class="Tags">
+                {% for tag in i.tags.all %}
+                    <div style="display: flex; flex-direction: row; align-items: center; gap: 2px; height: 20px;">
+                        <p>#</p>
+                        <h6>{{ tag.Name }}</h6>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+            {%endfor%}
+        </div>
+
+    </main>
+    <script>
+        document.querySelectorAll('.category-link').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
